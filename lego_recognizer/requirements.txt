@@ -1,0 +1,6 @@
+# CPU 版就夠用（沒有 GPU 的筆電也能跑）；下一行讓 pip 從 PyTorch 官方抓 CPU 版，檔案比 GPU 版小很多
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics==8.4.188
+pillow
