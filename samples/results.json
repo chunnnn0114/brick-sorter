@@ -19,7 +19,7 @@
     2142
    ],
    "part_num": "3001",
-   "color_id": -1,
+   "color_id": -107,
    "confidence": 0.999
   },
   {
@@ -41,7 +41,7 @@
     3097
    ],
    "part_num": "3001",
-   "color_id": 272,
+   "color_id": -107,
    "confidence": 1.0
   }
  ],
@@ -54,7 +54,7 @@
     2887
    ],
    "part_num": "3795",
-   "color_id": -1,
+   "color_id": -108,
    "confidence": 0.993
   },
   {
@@ -65,7 +65,7 @@
     1101
    ],
    "part_num": "3039",
-   "color_id": -1,
+   "color_id": 320,
    "confidence": 1.0
   },
   {
@@ -76,7 +76,7 @@
     1308
    ],
    "part_num": "3660",
-   "color_id": -1,
+   "color_id": -107,
    "confidence": 0.889
   }
  ],
@@ -100,7 +100,7 @@
     1094
    ],
    "part_num": "3039",
-   "color_id": -1,
+   "color_id": 26,
    "confidence": 0.966
   }
  ],
@@ -124,7 +124,7 @@
     1105
    ],
    "part_num": "93273",
-   "color_id": -1,
+   "color_id": -107,
    "confidence": 0.929
   }
  ],
@@ -137,7 +137,7 @@
     1769
    ],
    "part_num": "3005",
-   "color_id": -1,
+   "color_id": 320,
    "confidence": 0.998
   },
   {
@@ -148,7 +148,7 @@
     1854
    ],
    "part_num": "3005",
-   "color_id": -1,
+   "color_id": 151,
    "confidence": 0.991
   }
  ],
@@ -172,7 +172,7 @@
     597
    ],
    "part_num": "3001",
-   "color_id": -1,
+   "color_id": 321,
    "confidence": 0.918
   },
   {
@@ -183,7 +183,7 @@
     3737
    ],
    "part_num": "3037",
-   "color_id": 158,
+   "color_id": -1,
    "confidence": 0.577
   },
   {
@@ -194,7 +194,7 @@
     1847
    ],
    "part_num": "unknown",
-   "color_id": 1,
+   "color_id": 73,
    "confidence": 0.459
   },
   {
@@ -216,7 +216,7 @@
     1570
    ],
    "part_num": "87079",
-   "color_id": 379,
+   "color_id": 212,
    "confidence": 0.532
   },
   {
@@ -249,7 +249,7 @@
     2054
    ],
    "part_num": "3037",
-   "color_id": 226,
+   "color_id": 115,
    "confidence": 0.576
   },
   {
@@ -271,7 +271,7 @@
     1346
    ],
    "part_num": "unknown",
-   "color_id": -1,
+   "color_id": 322,
    "confidence": 0.395
   },
   {
@@ -293,7 +293,7 @@
     2230
    ],
    "part_num": "3666",
-   "color_id": -1,
+   "color_id": 321,
    "confidence": 0.686
   },
   {
@@ -304,7 +304,7 @@
     1386
    ],
    "part_num": "3069b",
-   "color_id": 0,
+   "color_id": 72,
    "confidence": 0.98
   },
   {
@@ -315,7 +315,7 @@
     2858
    ],
    "part_num": "3003",
-   "color_id": -1,
+   "color_id": 85,
    "confidence": 0.942
   },
   {
@@ -337,7 +337,7 @@
     2584
    ],
    "part_num": "3010",
-   "color_id": 191,
+   "color_id": 226,
    "confidence": 0.664
   },
   {
@@ -370,7 +370,7 @@
     2792
    ],
    "part_num": "3665",
-   "color_id": -1,
+   "color_id": -101,
    "confidence": 0.79
   },
   {
@@ -392,7 +392,7 @@
     2488
    ],
    "part_num": "unknown",
-   "color_id": -1,
+   "color_id": 15,
    "confidence": 0.424
   },
   {
@@ -425,7 +425,7 @@
     1847
    ],
    "part_num": "3003",
-   "color_id": -1,
+   "color_id": 85,
    "confidence": 0.718
   },
   {
@@ -436,7 +436,7 @@
     3079
    ],
    "part_num": "3005",
-   "color_id": 0,
+   "color_id": -102,
    "confidence": 0.816
   },
   {
@@ -447,7 +447,7 @@
     2763
    ],
    "part_num": "3005",
-   "color_id": 28,
+   "color_id": 19,
    "confidence": 0.533
   },
   {
@@ -458,7 +458,7 @@
     1610
    ],
    "part_num": "3069b",
-   "color_id": 191,
+   "color_id": -1,
    "confidence": 0.512
   },
   {
@@ -469,7 +469,7 @@
     2631
    ],
    "part_num": "unknown",
-   "color_id": -1,
+   "color_id": 1,
    "confidence": 0.471
   },
   {
@@ -491,7 +491,7 @@
     2022
    ],
    "part_num": "3005",
-   "color_id": 326,
+   "color_id": -104,
    "confidence": 0.772
   },
   {
@@ -502,7 +502,7 @@
     1168
    ],
    "part_num": "3069b",
-   "color_id": -1,
+   "color_id": -104,
    "confidence": 0.803
   },
   {
@@ -513,7 +513,7 @@
     3612
    ],
    "part_num": "3069b",
-   "color_id": 72,
+   "color_id": -102,
    "confidence": 0.996
   }
  ]
