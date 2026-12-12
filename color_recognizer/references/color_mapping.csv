@@ -1,44 +1,47 @@
 ﻿dataset_color,color_id,color_name,hex_rgb,color_group,group_status,handoff_count,full_render_count,palette_candidate,note
-Aqua,323,Light Aqua,ADC3C0,unknown,out_of_scope_pending_C,10,12920,1,Confirm broad group with C; exact ID is a separate field
+Aqua,323,Light Aqua,ADC3C0,unknown,out_of_scope_pending_C,10,12920,1,C confirmed: no family; exact ID only when reliably matched.
 Black,0,Black,05131D,black,A_spec,4,13003,1,
 Brick Yellow,19,Tan,E4CD9E,tan,A_spec,8,13354,1,
 Bright Blue,1,Blue,0055BF,blue,A_spec,15,13328,1,
-Bright Bluish Green,3,Dark Turquoise,008F9B,unknown,out_of_scope_pending_C,15,13805,1,Confirm broad group with C; exact ID is a separate field
+Bright Bluish Green,3,Dark Turquoise,008F9B,unknown,out_of_scope_pending_C,15,13805,1,C confirmed: no family; exact ID only when reliably matched.
 Bright Green,10,Bright Green,4B9F4A,green,A_spec,15,13482,1,
 Bright Orange,25,Orange,FE8A18,orange,A_spec,12,13303,1,
-Bright Purple,5,Dark Pink,C870A0,unknown,out_of_scope_pending_C,16,13123,1,Confirm broad group with C; exact ID is a separate field
+Bright Purple,5,Dark Pink,C870A0,unknown,out_of_scope_pending_C,16,13123,1,C confirmed: no family; exact ID only when reliably matched.
 Bright Red,4,Red,C91A09,red,A_spec,4,12820,1,
-Bright Reddish Violet,26,Magenta,923978,unknown,out_of_scope_pending_C,9,13178,1,Confirm broad group with C; exact ID is a separate field
+Bright Reddish Violet,26,Magenta,923978,unknown,out_of_scope_pending_C,9,13178,1,C confirmed: no family; exact ID only when reliably matched.
 Bright Yellow,14,Yellow,F2CD37,yellow,A_spec,8,13263,1,
-Bright Yellowish-Green,27,Lime,BBE90B,green,proposed_extension,10,12927,1,Confirm broad group with C; exact ID is a separate field
+Bright Yellowish-Green,27,Lime,BBE90B,green,proposed_extension,10,12927,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Cool Yellow,226,Bright Light Yellow,FFF03A,yellow,A_spec,12,12966,1,
-Dark Azur,321,Dark Azure,078BC9,blue,proposed_extension,11,13040,1,Confirm broad group with C; exact ID is a separate field
+Dark Azur,321,Dark Azure,078BC9,blue,proposed_extension,11,13040,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Dark Brown,308,Dark Brown,352100,brown,A_spec,10,13167,1,
 Dark Green,2,Green,237841,green,A_spec,9,13812,1,
-Dark Orange,484,Dark Orange,A95500,orange,proposed_extension,8,13733,1,Confirm broad group with C; exact ID is a separate field
+Dark Orange,484,Dark Orange,A95500,orange,proposed_extension,8,13733,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Dark Red,320,Dark Red,720E0F,red,A_spec,10,12857,1,
 Dark Stone Grey,72,Dark Bluish Gray,6C6E68,gray,A_spec,17,13107,1,
 Earth Blue,272,Dark Blue,0A3463,blue,A_spec,16,12772,1,
 Earth Green,288,Dark Green,184632,green,A_spec,12,12986,1,
 Flame Yellowish Orange,191,Bright Light Orange,F8BB3D,orange,A_spec,13,13307,1,
-Lavender,31,Lavender,E1D5ED,unknown,out_of_scope_pending_C,8,12893,1,Confirm broad group with C; exact ID is a separate field
-Light Nougat,78,Light Nougat,F6D7B3,unknown,out_of_scope_pending_C,9,13585,1,Confirm broad group with C; exact ID is a separate field
-Light Purple,29,Bright Pink,E4ADC8,unknown,out_of_scope_pending_C,5,13724,1,Confirm broad group with C; exact ID is a separate field
-Light Royal Blue,212,Bright Light Blue,9FC3E9,blue,proposed_extension,8,13457,1,Confirm broad group with C; exact ID is a separate field
+Lavender,31,Lavender,E1D5ED,unknown,out_of_scope_pending_C,8,12893,1,C confirmed: no family; exact ID only when reliably matched.
+Light Nougat,78,Light Nougat,F6D7B3,unknown,out_of_scope_pending_C,9,13585,1,C confirmed: no family; exact ID only when reliably matched.
+Light Purple,29,Bright Pink,E4ADC8,unknown,out_of_scope_pending_C,5,13724,1,C confirmed: no family; exact ID only when reliably matched.
+Light Royal Blue,212,Bright Light Blue,9FC3E9,blue,proposed_extension,8,13457,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Light Stone Grey,151,Very Light Bluish Gray,E6E3E0,gray,A_spec,22,12857,1,
-Medium Azur,322,Medium Azure,36AEBF,blue,proposed_extension,14,13426,1,Confirm broad group with C; exact ID is a separate field
+Medium Azur,322,Medium Azure,36AEBF,blue,proposed_extension,14,13426,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Medium Blue,73,Medium Blue,5A93DB,blue,A_spec,13,13209,1,
-Medium Lavender,30,Medium Lavender,AC78BA,unknown,out_of_scope_pending_C,6,13179,1,Confirm broad group with C; exact ID is a separate field
-Medium Lilac,85,Dark Purple,3F3691,unknown,out_of_scope_pending_C,7,12957,1,Confirm broad group with C; exact ID is a separate field
-Medium Nougat,84,Medium Nougat,AA7D55,unknown,out_of_scope_pending_C,11,13645,1,Confirm broad group with C; exact ID is a separate field
+Medium Lavender,30,Medium Lavender,AC78BA,unknown,out_of_scope_pending_C,6,13179,1,C confirmed: no family; exact ID only when reliably matched.
+Medium Lilac,85,Dark Purple,3F3691,unknown,out_of_scope_pending_C,7,12957,1,C confirmed: no family; exact ID only when reliably matched.
+Medium Nougat,84,Medium Nougat,AA7D55,unknown,out_of_scope_pending_C,11,13645,1,C confirmed: no family; exact ID only when reliably matched.
 Medium Stone Grey,71,Light Bluish Gray,A0A5A9,gray,A_spec,9,12962,1,
-Medium-Yellowish green,115,Medium Lime,C7D23C,green,proposed_extension,9,13430,1,Confirm broad group with C; exact ID is a separate field
-Nougat,92,Nougat,D09168,unknown,out_of_scope_pending_C,13,13707,1,Confirm broad group with C; exact ID is a separate field
-Olive Green,326,Olive Green,9B9A5A,green,proposed_extension,12,13273,1,Confirm broad group with C; exact ID is a separate field
+Medium-Yellowish green,115,Medium Lime,C7D23C,green,proposed_extension,9,13430,1,"C accepted; same-family mode only, exact matching still uses color_id."
+Nougat,92,Nougat,D09168,unknown,out_of_scope_pending_C,13,13707,1,C confirmed: no family; exact ID only when reliably matched.
+Olive Green,326,Olive Green,9B9A5A,green,proposed_extension,12,13273,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Reddish Brown,70,Reddish Brown,582A12,brown,A_spec,12,12869,1,
-Sand Blue,379,Sand Blue,6074A1,blue,proposed_extension,8,13091,1,Confirm broad group with C; exact ID is a separate field
-Sand Green,378,Sand Green,A0BCAC,green,proposed_extension,11,12629,1,Confirm broad group with C; exact ID is a separate field
+Sand Blue,379,Sand Blue,6074A1,blue,proposed_extension,8,13091,1,"C accepted; same-family mode only, exact matching still uses color_id."
+Sand Green,378,Sand Green,A0BCAC,green,proposed_extension,11,12629,1,"C accepted; same-family mode only, exact matching still uses color_id."
 Sand Yellow,28,Dark Tan,958A73,tan,A_spec,13,13323,1,
-Spring Yellowish Green,158,Yellowish Green,DFEEA5,green,proposed_extension,18,13334,1,Confirm broad group with C; exact ID is a separate field
+Spring Yellowish Green,158,Yellowish Green,DFEEA5,green,proposed_extension,18,13334,1,"C accepted; same-family mode only, exact matching still uses color_id."
 White,15,White,FFFFFF,white,A_spec,14,12725,1,
-White Glow,1000,Glow in Dark White,D9D9D9,unknown,out_of_scope_pending_C,14,12953,0,Special glow material; exclude from initial opaque palette
+White Glow,1000,Glow in Dark White,D9D9D9,unknown,out_of_scope_pending_C,14,12953,0,Special glow material; excluded from opaque palette; no family.
+,6,Brown,583927,brown,proposed_extension,0,0,1,C requested extra legacy Rebrickable color; no Gdansk dataset label. Same-family mode only for family substitutions.
+,7,Light Gray,9BA19D,gray,proposed_extension,0,0,1,C requested extra legacy Rebrickable color; no Gdansk dataset label. Same-family mode only for family substitutions.
+,8,Dark Gray,6D6E5C,gray,proposed_extension,0,0,1,C requested extra legacy Rebrickable color; no Gdansk dataset label. Same-family mode only for family substitutions.

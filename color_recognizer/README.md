@@ -1,35 +1,38 @@
-# LEGO Color Module v0.1 — 組員整合初版
+# LEGO Color Module v0.2 — 12/12 組員整合更新
 
 ## 快速開始
-保留本資料夾內 src/ 與 references/ 的相對位置；不需要完整資料集、YOLO 權重或 GPU。
-使用原本的 Python 環境，缺套件再依 requirements.txt 安裝；避免覆蓋其他組員既有套件。
-在本資料夾執行 `python test_color_module.py`。預期三種輸入均得到 red / 4，最後印出 PASS。
+整包解壓縮；保留 src/、references/ 相對位置。不需大型資料集或 YOLO 權重。
+原環境執行 `python test_color_module.py`，缺套件再依 requirements.txt 安裝。
+若以新資料夾取代舊版，修改 sys.path 指向新 src；若保留舊路徑，可備份舊資料夾後整包替換。Streamlit / Python 需重新啟動，避免舊模組與色票快取。
 
-## A / D：程式整合
-若把整個資料夾放在主專案底下，將下列路徑指向本資料夾的 src（或在 IDE 加入模組搜尋路徑）：
 ```python
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path('LEGO_Color_Module_v0.1/src').resolve()))
+sys.path.insert(0, str(Path('LEGO_Color_Module_v0.2/src').resolve()))
 from color_module import detect_color
-
-# crop 是 YOLO 框裁切後的單顆積木 PIL Image
-result = detect_color(crop)
-# 若是 cv2.imread 或 OpenCV BGR 裁切：
-# result = detect_color(crop_bgr, input_order='BGR')
+result = detect_color(crop)  # PIL 或 uint8 RGB NumPy；單顆積木
+# OpenCV BGR: result = detect_color(crop_bgr, input_order='BGR')
 ```
-NumPy 預設 uint8 RGB H×W×3；PIL 會轉成 RGB。每次傳一顆積木。不要傳整張多物件圖。
-亦可將 src/*.py 及 references/*.csv 合併至主專案同名資料夾（保留既有檔案，避免名稱衝突）。
+原有函式名稱、輸入格式及 color/conf/color_id/color_name 欄位不變。
 
-## C：欄位約定（待全組確認）
-- color：A 的 10 個廣義名稱或 unknown；color_id：Rebrickable 精確色號（整數或 None）；color_name：標準名稱。
-- conf：0–1 未校準啟發式分數，非正確率或機率；delta_e、margin 是色差及前兩名的距離差。
-- status=matched 表示通過暫定拒絕門檻，不保證正確；status=unknown 時 color_id=None，不應計入已知庫存。
-- status=group_unknown 時可能有精確色號，但廣義色未定義；先人工複核或依 C 確認規則處理，不要自動視為已確認。
-- Part ID 由 A 提供，數量由整合程式依 (part_num, color_id) 計數。不得用 shape class index 當 Part ID，亦不得用廣義 color 當精確色號。
-- 色號與廣義分類對照在 references/color_mapping.csv；其中 proposed / unknown 類別仍須與 C 確認，不可假設不同深淺的顏色能互換。
+## A / C / D：重要輸出規則
+| status | color | color_id | 推薦端處理 |
+|---|---|---|---|
+| matched | 十色系之一 | int | 可做精確及同色系比對（仍是模型預測） |
+| group_only | 十色系之一 | None | **只做同色系比對**，不可當成精確色號 |
+| group_unknown | unknown | int | C 確認的無色系顏色，只做精確比對 |
+| unknown | unknown | None | 不計入顏色比對；形狀仍可用於換色模式 |
 
-## 方法與限制
-GrabCut 前景分割 → HSV 陰影/反光像素過濾 → K-means 最大色群 → CIE Lab / ΔE76 最近標準色。42 種候選色；Mean / Median 也可透過 method 參數使用。暫定拒絕門檻 ΔE>35 或 margin<3。大圖最長邊縮至 512px。前景分割依賴裁切內有少量背景。
-此版本已跑通單張紅色積木及介面 smoke test；未完成批次準確率、真實多物件端到端驗證及門檻校準。僅供先行整合，不是最終驗證版本。
- samples/sample_3001_module_prediction.json 是使用者本機已執行的單顆顏色結果，不是 YOLO 零件分類或完整庫存預測。
+`group_only` 為新增狀態，請 C/D 接住；同色系模式應優先讀取 `color` 而非只依賴 color_id。None 寫到 JSON 為 null、寫到 CSV 留空；不可改成 0，0 是 Black。`exact_status` 區分精確色號是否有輸出。`conf` 是廣義色系啟發式分數，非正確機率；無廣義色系時為 0，不代表精確 ID 一定無效。勿用 conf=0 一律刪除 group_unknown。`group_status` 沿用 A_spec / proposed_extension / out_of_scope_pending_C 名稱以兼容既有程式；後者已經 C 確認維持 unknown。
+
+色票：43 個資料集顏色保留原對照、White Glow 不參與不透明色票；新增 Brown(6)、Light Gray(7)、Dark Gray(8)，用既有 brown/gray 色系。新增三列的 dataset_color 留空，因不是 480 張渲染圖的原始標籤。實際候選色 45 個。proposed_extension 經 C 同意，只在同色系模式允許色系替代，不可把不同精確 ID 視為同一色。
+
+## 演算法變更
+保留 GrabCut + HSV 像素過濾；預設主色由 K-means 改 Mean（可指定 method='Median' 或 'K-means'）。對估計 RGB 乘 1.3 並限制 255，做暫定亮度補償；Lab 加權距離 sqrt((0.5*dL)^2+da^2+db^2)。weighted_distance 為決策距離，delta_e 是補償後與候選色的標準 CIE76；estimated_hex 為原始估計，corrected_hex 為補償後估計。色系 margin 與最接近的其他已知色系比較（預設 1），精確色號 margin 仍為 3。距離上限 35。未知色系候選不移除：只有其精確匹配不明確且已知色系距離差 <=3 時，允許色系備援，不輸出猜測的精確 ID。所有參數是開發用，未校準。可透過 brightness_gain=1.0 停用亮度補償。
+
+## 480 張渲染圖開發比較（不是獨立測試）
+A 提供的 v0.1 CSV：357 張十色系中正確 133、unknown 118、錯誤 106；123 張無色系中 85 張輸出 unknown。v0.2 重跑：357 張中正確 232、unknown 34、錯誤 91；123 張無色系中 80 張輸出 unknown。全部 480 張精確 ID 正確 83 -> 135（含拒絕為不正確），有 ID 的 340 -> 255；兩者判斷規則不同。這批資料參與開發與參數探索，不能宣稱最終泛化準確率；不同機器、並行執行的耗時不可直接比較。真實照片未具顏色標籤、未完成端到端驗證。亮度補償可能使真實照片過亮，需另行驗證。legacy 色號 6/7/8 不在本批 ground truth，新增可能與現代相近色互相混淆。
+
+逐筆結果見 evaluation/color_eval_v0.2.csv。A 的原評估方式可直接跑 `python eval_color_render.py LEGO_Color_Module_v0.2 handoff_B/crops_render color_eval_v0.2.csv`（eval_color_render.py 為附上的 A 原版腳本；在父層執行時需指向該腳本實際路徑）。
+
+零件分類 Part ID 與數量由 A / 整合端提供；本模組不生成完整 BOM。色系相同不代表精確色號相同。支援 24 種形狀的推薦範圍、缺料門檻及替代顏色規則由 C 決定，網站更新由 D 處理。
