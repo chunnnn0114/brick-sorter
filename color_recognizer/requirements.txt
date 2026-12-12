@@ -1,0 +1,7 @@
+# Use the existing working environment if these packages are already installed.
+# If another OpenCV distribution is already installed, do not install a second one.
+opencv-python
+numpy
+pandas
+Pillow
+matplotlib
