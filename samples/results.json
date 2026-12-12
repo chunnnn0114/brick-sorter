@@ -1,0 +1,520 @@
+{
+ "sample_01.jpg": [
+  {
+   "box": [
+    4207,
+    5331,
+    5180,
+    6514
+   ],
+   "part_num": "3001",
+   "color_id": 326,
+   "confidence": 0.927
+  },
+  {
+   "box": [
+    2232,
+    1284,
+    3165,
+    2142
+   ],
+   "part_num": "3001",
+   "color_id": -1,
+   "confidence": 0.999
+  },
+  {
+   "box": [
+    2731,
+    2242,
+    3674,
+    2919
+   ],
+   "part_num": "3001",
+   "color_id": -1,
+   "confidence": 0.97
+  },
+  {
+   "box": [
+    4782,
+    2150,
+    5352,
+    3097
+   ],
+   "part_num": "3001",
+   "color_id": 272,
+   "confidence": 1.0
+  }
+ ],
+ "sample_03.jpg": [
+  {
+   "box": [
+    1257,
+    2051,
+    2414,
+    2887
+   ],
+   "part_num": "3795",
+   "color_id": -1,
+   "confidence": 0.993
+  },
+  {
+   "box": [
+    410,
+    667,
+    824,
+    1101
+   ],
+   "part_num": "3039",
+   "color_id": -1,
+   "confidence": 1.0
+  },
+  {
+   "box": [
+    2171,
+    990,
+    2592,
+    1308
+   ],
+   "part_num": "3660",
+   "color_id": -1,
+   "confidence": 0.889
+  }
+ ],
+ "sample_04.jpg": [
+  {
+   "box": [
+    1533,
+    2008,
+    1874,
+    2353
+   ],
+   "part_num": "3003",
+   "color_id": 10,
+   "confidence": 0.987
+  },
+  {
+   "box": [
+    1105,
+    815,
+    1417,
+    1094
+   ],
+   "part_num": "3039",
+   "color_id": -1,
+   "confidence": 0.966
+  }
+ ],
+ "sample_05.jpg": [
+  {
+   "box": [
+    2452,
+    2414,
+    2899,
+    2882
+   ],
+   "part_num": "3005",
+   "color_id": 484,
+   "confidence": 0.98
+  },
+  {
+   "box": [
+    427,
+    868,
+    1117,
+    1105
+   ],
+   "part_num": "93273",
+   "color_id": -1,
+   "confidence": 0.929
+  }
+ ],
+ "sample_06.jpg": [
+  {
+   "box": [
+    924,
+    1472,
+    1196,
+    1769
+   ],
+   "part_num": "3005",
+   "color_id": -1,
+   "confidence": 0.998
+  },
+  {
+   "box": [
+    1227,
+    1558,
+    1493,
+    1854
+   ],
+   "part_num": "3005",
+   "color_id": -1,
+   "confidence": 0.991
+  }
+ ],
+ "sample_07.jpg": [
+  {
+   "box": [
+    2535,
+    2295,
+    2802,
+    2656
+   ],
+   "part_num": "3069b",
+   "color_id": 226,
+   "confidence": 0.817
+  },
+  {
+   "box": [
+    1536,
+    387,
+    1830,
+    597
+   ],
+   "part_num": "3001",
+   "color_id": -1,
+   "confidence": 0.918
+  },
+  {
+   "box": [
+    1384,
+    3362,
+    1646,
+    3737
+   ],
+   "part_num": "3037",
+   "color_id": 158,
+   "confidence": 0.577
+  },
+  {
+   "box": [
+    1960,
+    1632,
+    2167,
+    1847
+   ],
+   "part_num": "unknown",
+   "color_id": 1,
+   "confidence": 0.459
+  },
+  {
+   "box": [
+    2092,
+    856,
+    2395,
+    1076
+   ],
+   "part_num": "3001",
+   "color_id": 1,
+   "confidence": 0.921
+  },
+  {
+   "box": [
+    846,
+    1311,
+    1175,
+    1570
+   ],
+   "part_num": "87079",
+   "color_id": 379,
+   "confidence": 0.532
+  },
+  {
+   "box": [
+    2546,
+    1804,
+    2890,
+    2020
+   ],
+   "part_num": "3001",
+   "color_id": 322,
+   "confidence": 0.836
+  },
+  {
+   "box": [
+    726,
+    615,
+    887,
+    937
+   ],
+   "part_num": "unknown",
+   "color_id": 226,
+   "confidence": 0.472
+  },
+  {
+   "box": [
+    1169,
+    1896,
+    1469,
+    2054
+   ],
+   "part_num": "3037",
+   "color_id": 226,
+   "confidence": 0.576
+  },
+  {
+   "box": [
+    1155,
+    390,
+    1326,
+    581
+   ],
+   "part_num": "3665",
+   "color_id": 1,
+   "confidence": 0.812
+  },
+  {
+   "box": [
+    468,
+    1135,
+    684,
+    1346
+   ],
+   "part_num": "unknown",
+   "color_id": -1,
+   "confidence": 0.395
+  },
+  {
+   "box": [
+    1120,
+    2289,
+    1293,
+    2468
+   ],
+   "part_num": "3005",
+   "color_id": -1,
+   "confidence": 0.957
+  },
+  {
+   "box": [
+    1782,
+    1937,
+    1945,
+    2230
+   ],
+   "part_num": "3666",
+   "color_id": -1,
+   "confidence": 0.686
+  },
+  {
+   "box": [
+    1490,
+    1166,
+    1688,
+    1386
+   ],
+   "part_num": "3069b",
+   "color_id": 0,
+   "confidence": 0.98
+  },
+  {
+   "box": [
+    193,
+    2675,
+    337,
+    2858
+   ],
+   "part_num": "3003",
+   "color_id": -1,
+   "confidence": 0.942
+  },
+  {
+   "box": [
+    1549,
+    1536,
+    1669,
+    1711
+   ],
+   "part_num": "54200",
+   "color_id": 322,
+   "confidence": 0.565
+  },
+  {
+   "box": [
+    2129,
+    2289,
+    2307,
+    2584
+   ],
+   "part_num": "3010",
+   "color_id": 191,
+   "confidence": 0.664
+  },
+  {
+   "box": [
+    2908,
+    1567,
+    3038,
+    1679
+   ],
+   "part_num": "3005",
+   "color_id": 226,
+   "confidence": 0.934
+  },
+  {
+   "box": [
+    1418,
+    898,
+    1823,
+    1021
+   ],
+   "part_num": "3010",
+   "color_id": 4,
+   "confidence": 0.906
+  },
+  {
+   "box": [
+    1683,
+    2666,
+    1850,
+    2792
+   ],
+   "part_num": "3665",
+   "color_id": -1,
+   "confidence": 0.79
+  },
+  {
+   "box": [
+    1888,
+    1091,
+    2019,
+    1461
+   ],
+   "part_num": "3010",
+   "color_id": 226,
+   "confidence": 0.719
+  },
+  {
+   "box": [
+    275,
+    2345,
+    461,
+    2488
+   ],
+   "part_num": "unknown",
+   "color_id": -1,
+   "confidence": 0.424
+  },
+  {
+   "box": [
+    657,
+    1933,
+    828,
+    2108
+   ],
+   "part_num": "3622",
+   "color_id": 158,
+   "confidence": 0.854
+  },
+  {
+   "box": [
+    679,
+    2970,
+    1010,
+    3076
+   ],
+   "part_num": "3010",
+   "color_id": 322,
+   "confidence": 0.688
+  },
+  {
+   "box": [
+    320,
+    1681,
+    457,
+    1847
+   ],
+   "part_num": "3003",
+   "color_id": -1,
+   "confidence": 0.718
+  },
+  {
+   "box": [
+    1575,
+    2899,
+    1754,
+    3079
+   ],
+   "part_num": "3005",
+   "color_id": 0,
+   "confidence": 0.816
+  },
+  {
+   "box": [
+    1004,
+    2593,
+    1199,
+    2763
+   ],
+   "part_num": "3005",
+   "color_id": 28,
+   "confidence": 0.533
+  },
+  {
+   "box": [
+    2143,
+    1215,
+    2685,
+    1610
+   ],
+   "part_num": "3069b",
+   "color_id": 191,
+   "confidence": 0.512
+  },
+  {
+   "box": [
+    1216,
+    2511,
+    1356,
+    2631
+   ],
+   "part_num": "unknown",
+   "color_id": -1,
+   "confidence": 0.471
+  },
+  {
+   "box": [
+    2217,
+    2022,
+    2540,
+    2481
+   ],
+   "part_num": "3795",
+   "color_id": 0,
+   "confidence": 0.697
+  },
+  {
+   "box": [
+    1628,
+    1901,
+    1715,
+    2022
+   ],
+   "part_num": "3005",
+   "color_id": 326,
+   "confidence": 0.772
+  },
+  {
+   "box": [
+    415,
+    1010,
+    544,
+    1168
+   ],
+   "part_num": "3069b",
+   "color_id": -1,
+   "confidence": 0.803
+  },
+  {
+   "box": [
+    21,
+    3096,
+    641,
+    3612
+   ],
+   "part_num": "3069b",
+   "color_id": 72,
+   "confidence": 0.996
+  }
+ ]
+}
