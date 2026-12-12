@@ -1,0 +1,11 @@
+# 自己電腦上跑辨識模型用的套件（run.bat 會自動安裝）。CPU 版就夠用，不需要顯示卡
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.52
+pandas
+pillow>=10.1
+numpy
+matplotlib
+torch
+torchvision
+ultralytics==8.4.188
+opencv-python

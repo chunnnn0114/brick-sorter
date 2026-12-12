@@ -1,0 +1,8 @@
+# 網站（Streamlit Cloud）用的套件：用 ONNX 跑模型，不需要 PyTorch
+streamlit>=1.52
+pandas
+pillow>=10.1
+numpy
+onnxruntime
+opencv-python-headless
+matplotlib
