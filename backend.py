@@ -48,6 +48,7 @@ MODEL_READY = ENGINE is not None
 USE_MOCK_RECOMMEND = not os.path.exists(os.path.join(DATA_DIR, "sets.csv"))
 
 CONFIDENCE_THRESHOLD = 0.5
+MIN_PARTS = 10         # Amy 建議：網頁上不推薦 10 片以下的小套組
 # 網站上如果上傳照片會當掉（記憶體不夠），把這個改成 False：網站只顯示範例照片的結果
 ALLOW_ONLINE_UPLOADS = True
 MAX_WEB_SIDE = 4160         # 網站版把比這個大的照片縮小，免得記憶體不夠（一般手機照片不受影響）  # 和 lego_recognizer/config.py 的 UNKNOWN_CONF 一樣
@@ -74,10 +75,11 @@ PART_ALIASES = {"3068": "3068b", "3069": "3069b", "3040": "3040b"}
 
 # Rebrickable 的 color_id -> (名稱, 顯示用色碼)，從 Olivia 的候選色清單讀進來
 UNKNOWN_COLOR = -1
+ANY_COLOR = -2      # 「any color」層級的缺件清單用這個表示「什麼顏色都可以」
 
 
 def _load_colors():
-    colors = {UNKNOWN_COLOR: ("Unknown color", "#D5DADE")}
+    colors = {UNKNOWN_COLOR: ("Unknown color", "#D5DADE"), ANY_COLOR: ("Any color", "#D5DADE")}
     path = os.path.join(COLOR_DIR, "references", "color_mapping.csv")
     if os.path.exists(path):
         import csv
@@ -89,7 +91,17 @@ def _load_colors():
 
 
 COLORS = _load_colors()
-if len(COLORS) == 1:    # 沒有 Olivia 的資料夾時，至少有常見的顏色可以選
+
+# Olivia 的 group_only：確定色系、不確定精確色號。網頁表格裡每個色系用一個專用代號（負數，不會和色號重疊）；
+# 交給 Amy 時轉成她的格式：color_id 留空、color 填色系名稱。
+FAMILIES = ["black", "white", "gray", "red", "orange", "yellow", "green", "blue", "brown", "tan"]
+FAMILY_IDS = {f: -100 - i for i, f in enumerate(FAMILIES)}
+_FAMILY_HEX = {"black": "#05131D", "white": "#FFFFFF", "gray": "#A0A5A9", "red": "#C91A09",
+               "orange": "#FE8A18", "yellow": "#F2CD37", "green": "#237841", "blue": "#0055BF",
+               "brown": "#582A12", "tan": "#E4CD9E"}
+for _f, _cid in FAMILY_IDS.items():
+    COLORS[_cid] = (f"{_f.title()} (exact shade unsure)", _FAMILY_HEX[_f])
+if len(COLORS) == 2:    # 沒有 Olivia 的資料夾時，至少有常見的顏色可以選
     COLORS.update({0: ("Black", "#05131D"), 15: ("White", "#FFFFFF"), 4: ("Red", "#C91A09"),
                    14: ("Yellow", "#F2CD37"), 1: ("Blue", "#0055BF"), 2: ("Green", "#237841"),
                    25: ("Orange", "#FE8A18"), 19: ("Tan", "#E4CD9E"), 70: ("Reddish Brown", "#582A12"),
@@ -145,26 +157,100 @@ def _load_bom():
     return recommender.load_bom(DATA_DIR)
 
 
+@lru_cache(maxsize=1)
+def _color_groups():
+    """Olivia 的 color_mapping.csv -> 色系（Amy 的 load_color_groups），再加上 group_only 的色系代號"""
+    import recommender
+    path = os.path.join(COLOR_DIR, "references", "color_mapping.csv")
+    if not os.path.exists(path):
+        return None
+    return recommender.load_color_groups(path)
+
+
+def _owned(parts):
+    """
+    網頁的 {(part_num, color_id): 數量} -> Amy 的 owned 表（part_num, color_id, color, have）。
+    color_id 留空 = 沒有精確色號；color = Olivia 的色系（group_only 靠這欄做同色系比對）。
+    """
+    import pandas as pd
+    groups = _color_groups() or {}
+    family_of = {cid: fam for fam, cid in FAMILY_IDS.items()}
+    rows = []
+    for (p, c), q in parts.items():
+        if c in family_of:                       # group_only
+            rows.append((p, None, family_of[c], q))
+        elif c == UNKNOWN_COLOR:                 # unknown
+            rows.append((p, None, "unknown", q))
+        else:                                    # matched / group_unknown / 手動選的色號
+            rows.append((p, c, groups.get(c, "unknown"), q))
+    df = pd.DataFrame(rows, columns=["part_num", "color_id", "color", "have"])
+    df["part_num"] = df["part_num"].astype(str)
+    return df.groupby(["part_num", "color_id", "color"], as_index=False, dropna=False)["have"].sum()
+
+
 def _real_recommend(parts, limit=12):
-    """把網頁的格式轉成 Amy 的格式，再轉回來。recommender.py 不用改。"""
+    """
+    照 Amy 的 recommend_tiers() 呼叫（exact -> same color family -> any color），recommender.py 不用改。
+    supported_parts 用 PARTS 的 24 種：和 Amy 的 SUPPORTED_PARTS 一樣，只是 2x2 平滑磚用 Rebrickable 的 3068b。
+    """
     import recommender
 
     bom, sets = _load_bom()
-    owned = recommender.detections_from_list([(p, c, q) for (p, c), q in parts.items()])
-    direct, almost = recommender.recommend(bom, sets, owned)
+    groups = _color_groups()
+    owned = _owned(parts)
+    direct, almost = recommender.recommend_tiers(
+        bom, sets, owned, color_groups=groups, supported_parts=list(PARTS), min_parts=MIN_PARTS)
     results = []
     for _, row in list(direct.iterrows()) + list(almost.iterrows()):
         if len(results) >= limit:     # 網頁最多顯示 12 個，只算這些的缺件清單
             break
-        gone = recommender.missing_parts(bom, owned, row["set_num"])
+        level = row["color_match"]
+        opts = recommender.color_options(level, groups)
+        gone = recommender.missing_parts(bom, owned, row["set_num"], supported_parts=list(PARTS), **opts)
+        missing = []
+        for _, m in gone.iterrows():
+            if not opts["use_color"]:
+                color = ANY_COLOR
+            elif opts["color_map"]:
+                color = str(m["color_id"])          # 色系名稱（例如 "gray"），或沒有色系的原色號
+                color = int(color) if color.lstrip("-").isdigit() else color
+            else:
+                color = int(m["color_id"])
+            missing.append({"part_num": str(m["part_num"]), "color_id": color, "qty": int(m["missing"])})
         results.append({
             "set_num": row["set_num"],
             "name": row["name"],
             "missing_count": int(row["total_missing"]),
-            "missing": [{"part_num": str(m["part_num"]), "color_id": int(m["color_id"]),
-                         "qty": int(m["missing"])} for _, m in gone.iterrows()],
+            "missing": missing,
             "total_parts": int(row["total_need"]),
             "img_url": row["img_url"] if isinstance(row["img_url"], str) else "",
+            "color_match": level,
+            "unsupported": int(row.get("unsupported", 0) or 0),
+        })
+    return results
+
+
+def closest(parts, n=6):
+    """都推不出來時的備案：Amy 的 closest_sets()，只看零件形狀（any color）。"""
+    if USE_MOCK_RECOMMEND:
+        return []
+    import recommender
+    bom, sets = _load_bom()
+    owned = _owned(parts)
+    near = recommender.closest_sets(bom, sets, owned, n=n, use_color=False,
+                                    supported_parts=list(PARTS), min_parts=MIN_PARTS)
+    results = []
+    for _, row in near.iterrows():
+        gone = recommender.missing_parts(bom, owned, row["set_num"], use_color=False, supported_parts=list(PARTS))
+        results.append({
+            "set_num": row["set_num"], "name": row["name"],
+            "missing_count": int(row["total_missing"]),
+            "missing": [{"part_num": str(m["part_num"]), "color_id": ANY_COLOR, "qty": int(m["missing"])}
+                        for _, m in gone.iterrows()],
+            "total_parts": int(row["total_need"]),
+            "img_url": row["img_url"] if isinstance(row["img_url"], str) else "",
+            "color_match": "any color",
+            "unsupported": int(row.get("unsupported", 0) or 0),
         })
     return results
 
@@ -212,12 +298,21 @@ def _crop_box(img, box, crop_margin=0.05):
 
 
 def _color_of(detect_color, crop):
+    """
+    Olivia v0.2 的四種 status：
+      matched        -> 精確色號
+      group_unknown  -> 精確色號（沒有色系，只做精確比對）
+      group_only     -> 只有色系，用 FAMILY_IDS 的代號（只做同色系比對）
+      unknown        -> 顏色未知
+    """
     if detect_color is None:
         return UNKNOWN_COLOR
     result = detect_color(crop)
-    # Olivia：只有 status 是 matched 才算確定；unknown / group_unknown 要人工確認
-    if result.get("status") == "matched" and result.get("color_id") is not None:
+    status = result.get("status")
+    if status in ("matched", "group_unknown") and result.get("color_id") is not None:
         return int(result["color_id"])
+    if status == "group_only" and result.get("color") in FAMILY_IDS:
+        return FAMILY_IDS[result["color"]]
     return UNKNOWN_COLOR
 
 

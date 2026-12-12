@@ -128,7 +128,7 @@ st.html(visuals.step(3, "Your parts list"))
 
 # 模型可能回傳不在 PARTS / COLORS 裡的值，也要放進選項
 part_options = [UNKNOWN] + sorted((set(PARTS) | {d["part_num"] for d in detections}) - {UNKNOWN})
-color_options = sorted(set(COLORS) | {d["color_id"] for d in detections})
+color_options = sorted((set(COLORS) | {d["color_id"] for d in detections}) - {backend.ANY_COLOR})
 
 table = pd.DataFrame([{
     "#": i,
@@ -158,24 +158,30 @@ with st.container(key="panel_parts"):
             })
     no_part = edited["Part"] == UNKNOWN
     no_color = edited["Color"].astype(int) == backend.UNKNOWN_COLOR
-    inventory = Counter(
-        (row["Part"], int(row["Color"])) for _, row in edited[~no_part & ~no_color].iterrows())
+    # 顏色 unknown 的積木也算進去：Amy 的推薦比顏色時不算它，any color 時才算
+    counted = edited[~no_part]
+    inventory = Counter((row["Part"], int(row["Color"])) for _, row in counted.iterrows())
     with tray_col:
         if no_part.any():
             st.warning(f"{int(no_part.sum())} with an unknown part, not counted yet. Pick the part in the table.")
         if no_color.any():
-            st.warning(f"{int(no_color.sum())} with an unknown color, not counted yet. Pick the color in the table.")
+            st.caption(f"{int(no_color.sum())} with an unknown color. Pick the color in the table "
+                       "for better color matches.")
         st.html(visuals.brick_tray([(p, c, q) for (p, c), q in sorted(inventory.items())]))
 
 # --------------------------------------------------------- 4. Recommendations
 st.html(visuals.step(4, "What you can build"))
-results = [r for r in backend.recommend(dict(inventory)) if r["missing_count"] <= 3]
 if not inventory:
-    st.info("Pick the parts and colors in the table to see what you can build.")
+    st.info("Pick the parts in the table to see what you can build.")
     st.stop()
+results = [r for r in backend.recommend(dict(inventory)) if r["missing_count"] <= 3]
 if not results:
-    st.info("No model is within 3 missing parts yet. Add more bricks and try again.")
-    st.stop()
+    # Amy 的 closest_sets()：都推不出來時，改列最接近的套組
+    results = backend.closest(dict(inventory))
+    if not results:
+        st.info("No model matches these parts yet. Add more bricks and try again.")
+        st.stop()
+    st.info("No model is within 3 missing parts yet. These are the closest ones.")
 
 
 def choose(result):

@@ -7,7 +7,9 @@
   2. python prepare_data.py
   3. 會產生 data 資料夾，網頁就會自動改用 Amy 的推薦
 
-只留下「我們辨識得到的零件以外，最多只缺 3 片」的套組。
+只留下有機會被推薦的套組：
+  - 24 種零件以外最多只有 3 片（原本的比對方式），或
+  - 至少 80% 的零件是 24 種之一（Amy 的 supported_parts / min_coverage=0.8）
 其他套組不管拍到什麼都不可能被推薦，所以拿掉不影響結果。
 backend.py 的 PARTS 換成 24 種零件後，要重跑一次。
 """
@@ -22,6 +24,7 @@ from backend import PARTS
 SRC = sys.argv[1] if len(sys.argv) > 1 else "rebrickable_full"
 OUT = "data"
 MAX_MISSING = 3
+MIN_COVERAGE = 0.8
 
 
 def read(*names, **kw):
@@ -45,8 +48,11 @@ parts.to_csv(f"{tmp}/inventory_parts.csv", index=False)
 sets.to_csv(f"{tmp}/sets.csv", index=False)
 bom, _ = recommender.load_bom(tmp)
 
-unknown = bom[~bom["part_num"].astype(str).isin(PARTS)].groupby("set_num")["need"].sum()
-keep = set(bom["set_num"]) - set(unknown[unknown > MAX_MISSING].index)
+is_ours = bom["part_num"].astype(str).isin(PARTS)
+total = bom.groupby("set_num")["need"].sum()
+unknown = bom[~is_ours].groupby("set_num")["need"].sum().reindex(total.index, fill_value=0)
+coverage = 1 - unknown / total
+keep = set(total.index[(unknown <= MAX_MISSING) | (coverage >= MIN_COVERAGE)])
 keep &= set(sets["set_num"])                 # 人偶（fig-）也有零件表，但不是套組
 
 latest = inv.sort_values("version").groupby("set_num", as_index=False).tail(1)

@@ -35,10 +35,10 @@ def _p(x, y, z):
     return (x - y) * 0.866, (x + y) * 0.5 - z
 
 
-def _block(part_num, color_id, x, y, z, fall="+y", ghost=False):
+def _block(part_num, color_id, x, y, z, fall="+y", ghost=False, hex_=None):
     """回傳一塊積木的圖形：('poly', 點, 填色) 或 ('stud', 中心, 上色, 側色)。"""
     w, d, h, kind = part_shape(part_num)
-    base = COLORS.get(color_id, ("", "#9AA5AD"))[1]
+    base = hex_ if hex_ and color_id not in COLORS else COLORS.get(color_id, ("", "#9AA5AD"))[1]
     top, front, side = _mix(base, "#ffffff", .2), base, _mix(base, "#000000", .25)
     X, Y, Z = x + w, y + d, z + h
     lip = z + h * .15
@@ -115,11 +115,11 @@ PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "
 PART_PICTURES = "drawing"
 
 
-def part_image(part_num, color_id, size=76):
+def part_image(part_num, color_id, hex_=None, size=76):
     if PART_PICTURES == "photo" and os.path.exists(os.path.join(PHOTO_DIR, f"{part_num}.png")):
         return (f'<img class="photo" src="app/static/parts/{escape(str(part_num))}.png" '
                 f'alt="{escape(PARTS.get(part_num, str(part_num)))}" style="height:{size}px">')
-    return _svg(_block(part_num, color_id, 0, 0, 0), size, PARTS.get(part_num, str(part_num)))
+    return _svg(_block(part_num, color_id, 0, 0, 0, hex_=hex_), size, PARTS.get(part_num, str(part_num)))
 
 
 # 示範模型的組裝圖：(型號, 顏色, x, y, z, 斜面方向)，由下往上、由後往前排
@@ -175,20 +175,47 @@ def stats(found, kinds, review):
             f'<div class="{tone}"><b>{review}</b>to check</div></div>')
 
 
+# 色系（Olivia 的 color_group）的代表色，缺件清單是「同色系」時用
+FAMILY_HEX = {"black": "#05131D", "white": "#FFFFFF", "gray": "#A0A5A9", "red": "#C91A09",
+              "orange": "#FE8A18", "yellow": "#F2CD37", "green": "#237841", "blue": "#0055BF",
+              "brown": "#582A12", "tan": "#E4CD9E"}
+
+
+def _color_info(c):
+    """回傳 (名稱, 色碼)。c 可以是色號，或色系名稱（例如 "gray"）。"""
+    if isinstance(c, str):
+        return f"Any {c}", FAMILY_HEX.get(c, "#9AA5AD")
+    if c in COLORS:
+        return COLORS[c]
+    return f"Color {c}", "#9AA5AD"
+
+
 def brick_tray(items):
     """items：[(part_num, color_id, qty), ...]"""
-    cells = "".join(
-        f'<div class="cell">{part_image(p, c)}<b class="qty">×{q}</b>'
-        f'<strong>{escape(PARTS.get(p, str(p)))}</strong>'
-        f'<small><i class="dot" style="background:{COLORS[c][1] if c in COLORS else "#9AA5AD"}"></i>'
-        f'{escape(COLORS[c][0] if c in COLORS else f"Color {c}")}, no. {escape(str(p))}</small></div>'
-        for p, c, q in items)
-    return f'<div class="tray">{cells}</div>'
+    cells = []
+    for p, c, q in items:
+        name, hex_ = _color_info(c)
+        draw_c = c if isinstance(c, int) else None
+        cells.append(
+            f'<div class="cell">{part_image(p, draw_c, hex_)}<b class="qty">×{q}</b>'
+            f'<strong>{escape(PARTS.get(p, str(p)))}</strong>'
+            f'<small><i class="dot" style="background:{hex_}"></i>{escape(name)}, no. {escape(str(p))}</small></div>')
+    return f'<div class="tray">{"".join(cells)}</div>'
+
+
+# Amy 的 color_match 欄位 -> 卡片上的標籤
+COLOR_MATCH = {"exact": ("Exact colors", "exact"), "same color family": ("Similar colors", "family"),
+               "any color": ("Needs recoloring", "recolor")}
 
 
 def model_card(result):
     n = result["missing_count"]
     badge = '<span class="badge ok">Complete</span>' if n == 0 else f'<span class="badge miss">Missing {n}</span>'
+    match = COLOR_MATCH.get(result.get("color_match"))
+    if match:
+        badge += f' <span class="tag {match[1]}">{match[0]}</span>'
+    extra = result.get("unsupported") or 0
+    note = f'<small class="note">Also needs {extra} part{"s" if extra > 1 else ""} we can\'t scan</small>' if extra else ""
     total = result.get("total_parts")
     bar = ""
     if total:
@@ -196,7 +223,7 @@ def model_card(result):
         bar = (f'<div class="bar"><i style="width:{have / total:.0%}"></i></div>'
                f'<small>{have} of {total} parts</small>')
     return (f'<div class="model">{model_picture(result)}<h3>{escape(str(result["name"]))}</h3>'
-            f'{badge}{bar}</div>')
+            f'{badge}{bar}{note}</div>')
 
 
 CSS = """<style>
@@ -231,6 +258,9 @@ CSS = """<style>
 .model h3 {font-family:'Titan One',sans-serif; font-weight:400; font-size:1.3rem; margin:10px 0 8px; padding:0; color:#14212B;}
 .badge {display:inline-block; padding:3px 14px; border-radius:99px; font-weight:800; color:#fff;}
 .ok {background:#12803A;} .miss {background:#C91A22;}
+.tag {display:inline-block; padding:2px 10px; border-radius:99px; font-weight:700; font-size:.85rem; border:2px solid #14212B; color:#14212B;}
+.tag.exact {background:#D7F0DD;} .tag.family {background:#FFF1B8;} .tag.recolor {background:#FFFFFF; border-style:dashed;}
+.model small.note {display:block; margin-top:4px;}
 .bar {height:12px; border:2px solid #14212B; border-radius:99px; background:#fff; overflow:hidden; margin:14px 0 4px;}
 .bar i {display:block; height:100%; background:#FFCF00;}
 .stButton button {border:3px solid #14212B; border-radius:10px; background:#FFCF00; color:#14212B; font-weight:800; box-shadow:0 4px 0 #14212B;}
