@@ -1,0 +1,23 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#C91A22"
+backgroundColor = "#EAF6F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14212B"
+borderColor = "#14212B"
+baseRadius = "10px"
+font = "Nunito, sans-serif"
+headingFont = "'Titan One', sans-serif"
+
+[[theme.fontFaces]]
+family = "Nunito"
+url = "app/static/Nunito.woff2"
+weight = "200 1000"
+
+[[theme.fontFaces]]
+family = "Titan One"
+url = "app/static/TitanOne.woff2"
+weight = 400
