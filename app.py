@@ -162,11 +162,15 @@ with st.container(key="panel_parts"):
     counted = edited[~no_part]
     inventory = Counter((row["Part"], int(row["Color"])) for _, row in counted.iterrows())
     with tray_col:
+        notes = []
         if no_part.any():
-            st.warning(f"{int(no_part.sum())} with an unknown part, not counted yet. Pick the part in the table.")
+            n = int(no_part.sum())
+            notes.append(f"- **{n} unknown part{'s' if n > 1 else ''}**: not counted until you pick the part.")
         if no_color.any():
-            st.caption(f"{int(no_color.sum())} with an unknown color. Pick the color in the table "
-                       "for better color matches.")
+            n = int(no_color.sum())
+            notes.append(f"- **{n} unknown color{'s' if n > 1 else ''}**: pick the color for better color matches.")
+        if notes:
+            st.warning("Please check the table on the right.\n" + "\n".join(notes))
         st.html(visuals.brick_tray([(p, c, q) for (p, c), q in sorted(inventory.items())]))
 
 # --------------------------------------------------------- 4. Recommendations
