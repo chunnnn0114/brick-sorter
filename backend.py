@@ -17,6 +17,7 @@ import tempfile
 from collections import Counter
 from functools import lru_cache
 
+import cv2
 from PIL import Image
 
 try:    # Linux（網站）上限制記憶體區塊數，連續處理大照片時記憶體才不會越用越多
@@ -307,6 +308,8 @@ def _color_of(detect_color, crop):
     """
     if detect_color is None:
         return UNKNOWN_COLOR
+    # 和 Yolanda 的 recognize.py 一樣：Olivia 的 GrabCut 有隨機性，固定種子讓同一張照片每次結果相同
+    cv2.setRNGSeed(42)
     result = detect_color(crop)
     status = result.get("status")
     if status in ("matched", "group_unknown") and result.get("color_id") is not None:
